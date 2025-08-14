@@ -19,21 +19,16 @@ form.addEventListener("submit", async (event) => {
   };
 
   try {
+    const response = await fetch("https://polinashneider.space/user", {
+      method: 'POST',
+      headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer: AnastasiyaZhurko'    
+      },
+      body: JSON.stringify(formData)
+    });
+
     
   }
 });
-
-//fetch(`https://polinashneider.space/user`, {
-    method: 'POST',
-    headers: {
-      'Accept': 'application/json',
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer: AnastasiyaZhurko'    
-    },
-    body: JSON.stringify({
-      "name": "Anastasiya",
-      "secondName": "Zhurko",
-      "phone": 375298768779,
-      "email": "anastasiya.belanovich10@mail.ru",
-      "agree": true
-    })
