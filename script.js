@@ -44,4 +44,21 @@ form.addEventListener("submit", async (event) => {
   }
 });
 
+function showNotification(message, type) {
+  const notification = document.createElement("div");
+  notification.textContent = message;
 
+  notification.classList.add("notification");
+
+  if (type === "success") {
+    notification.classList.add("success");
+  } else if (type === "error") {
+    notification.classList.add("error");
+  }
+
+  document.body.appendChild(notification);
+
+  setTimeout(() => {
+    notification.remove();
+  }, 4000);
+}
