@@ -10,6 +10,13 @@ form.addEventListener("submit", async (event) => {
   const phone = document.getElementById("phone").value.trim();
   const agree = document.getElementById("agree").checked;
 
+  const formData = {
+    name,
+    secondName,
+    email,
+    phone,
+    agree
+  };
 });
 
 //fetch(`https://polinashneider.space/user`, {
