@@ -29,6 +29,19 @@ form.addEventListener("submit", async (event) => {
       body: JSON.stringify(formData)
     });
 
-    
+    if (response.status >= 200 && response.status < 300) {
+      const result = await response.json();
+      showNotification("🎉 Данные успешно отправлены!", "success");
+      console.log("Ответ сервера:", result);
+      form.reset();
+    } else {
+      showNotification(`❌ Ошибка: ${response.status} ${response.statusText}`, "error");
+      console.log("Север вернул ошибку:", response.status);
+    }
+  } catch (error) {
+    showNotification("⚠️ Ошибка сети. Проверьте подключение.", "error");
+    console.log("Ошибка запроса:", error);
   }
 });
+
+
