@@ -17,6 +17,10 @@ form.addEventListener("submit", async (event) => {
     phone,
     agree
   };
+
+  try {
+    
+  }
 });
 
 //fetch(`https://polinashneider.space/user`, {
